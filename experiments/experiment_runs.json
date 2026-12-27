@@ -1,23 +1,102 @@
-[
-  {
+{
+  "experiment_name": "Predictive_Maintenance",
+  "tracking_uri": "file:///home/runner/work/Project-11-Predictive-Maintenance/Project-11-Predictive-Maintenance/experiments/mlruns",
+  "best_model": {
     "model_name": "XGBoost",
-    "params": {
-      "colsample_bytree": "1.0",
-      "learning_rate": "0.05",
-      "max_depth": "3",
-      "n_estimators": "100",
-      "subsample": "0.8"
+    "best_cv_score": 0.7027341301006894,
+    "best_cv_std": 0.009321188430567,
+    "best_params": {
+      "colsample_bytree": 1.0,
+      "learning_rate": 0.05,
+      "max_depth": 3,
+      "n_estimators": 100,
+      "subsample": 0.8
     },
-    "metrics": {
-      "accuracy": 0.6636805733299207,
-      "precision": 0.6894164193867458,
-      "recall": 0.8489646772228989,
-      "f1": 0.7609170305676856,
-      "roc_auc": 0.7014390542353703
+    "combinations_tested": 32,
+    "search_duration_seconds": 6.750006675720215,
+    "mlflow_run_id": "b0ec83eab9804bea95bb415217a06605",
+    "mlflow_final_run_id": "be7878176a66493690c7fc2827b94c17"
+  },
+  "candidates": [
+    {
+      "model_name": "XGBoost",
+      "best_cv_score": 0.7027341301006894,
+      "best_cv_std": 0.009321188430567,
+      "best_params": {
+        "colsample_bytree": 1.0,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "n_estimators": 100,
+        "subsample": 0.8
+      },
+      "combinations_tested": 32,
+      "search_duration_seconds": 6.750006675720215,
+      "mlflow_run_id": "b0ec83eab9804bea95bb415217a06605"
     },
-    "duration_seconds": 0.013724088668823242,
-    "timestamp": "2026-12-27 05:29:44 UTC",
-    "status": "mlflow",
-    "run_id": "b9aced345f7a4d259d5d017c4eaef5d1"
-  }
-]
+    {
+      "model_name": "RandomForest",
+      "best_cv_score": 0.6994202962226255,
+      "best_cv_std": 0.00967755525302994,
+      "best_params": {
+        "max_depth": 5,
+        "min_samples_split": 2,
+        "n_estimators": 200
+      },
+      "combinations_tested": 12,
+      "search_duration_seconds": 30.63706135749817,
+      "mlflow_run_id": "f0f2babbb7fa44419648fe41618091d9"
+    },
+    {
+      "model_name": "DecisionTree",
+      "best_cv_score": 0.6792052364279851,
+      "best_cv_std": 0.009188434675936174,
+      "best_params": {
+        "max_depth": 5,
+        "min_samples_split": 2
+      },
+      "combinations_tested": 12,
+      "search_duration_seconds": 0.7462978363037109,
+      "mlflow_run_id": "ec080cce005f4c5dacd0f13c8a9e3802"
+    },
+    {
+      "model_name": "AdaBoost",
+      "best_cv_score": 0.6987448676244665,
+      "best_cv_std": 0.009368531146718121,
+      "best_params": {
+        "learning_rate": 0.5,
+        "n_estimators": 200
+      },
+      "combinations_tested": 9,
+      "search_duration_seconds": 12.720776319503784,
+      "mlflow_run_id": "4cb60bfd881a4f1691a6e6592319cd57"
+    },
+    {
+      "model_name": "GradientBoosting",
+      "best_cv_score": 0.702242222456979,
+      "best_cv_std": 0.009305467731036217,
+      "best_params": {
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "n_estimators": 200
+      },
+      "combinations_tested": 8,
+      "search_duration_seconds": 28.08130693435669,
+      "mlflow_run_id": "9ee9397602894b138fca796e4e44e7ce"
+    },
+    {
+      "model_name": "Bagging",
+      "best_cv_score": 0.6740651414658388,
+      "best_cv_std": 0.002768638403968982,
+      "best_params": {
+        "max_features": 1.0,
+        "max_samples": 1.0,
+        "n_estimators": 100
+      },
+      "combinations_tested": 8,
+      "search_duration_seconds": 38.02334213256836,
+      "mlflow_run_id": "e0e6185a96ef4b4387582a9ecec1ebee"
+    }
+  ],
+  "total_combinations_tested": 81,
+  "generated_at": "2026-12-27 05:34:54 UTC"
+}

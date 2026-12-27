@@ -1,6 +1,6 @@
 {
   "model_name": "XGBoost",
-  "evaluated_at": "2026-12-27 05:29:44 UTC",
+  "evaluated_at": "2026-12-27 05:35:54 UTC",
   "test_rows": 3907,
   "metrics": {
     "accuracy": 0.6636805733299207,
@@ -64,5 +64,5 @@
     "coolant_pressure": 0.07162772864103317,
     "coolant_temp": 0.0674496740102768
   },
-  "evaluation_seconds": 0.013724088668823242
+  "evaluation_seconds": 0.012517213821411133
 }

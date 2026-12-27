@@ -1,0 +1,145 @@
+{
+  "generated_at": "2026-12-27 05:39:58 UTC",
+  "github_repository": "https://github.com/subhasish1982-hue/Project-11-Predictive-Maintenance",
+  "workflow_file_url": "https://github.com/subhasish1982-hue/Project-11-Predictive-Maintenance/blob/main/.github/workflows/pipeline.yml",
+  "actions_url": "https://github.com/subhasish1982-hue/Project-11-Predictive-Maintenance/actions/workflows/pipeline.yml",
+  "workflow_run_id": 52063055810,
+  "workflow_run_url": "https://github.com/subhasish1982-hue/Project-11-Predictive-Maintenance/actions/runs/52063055810",
+  "workflow_run_status": "completed",
+  "workflow_run_conclusion": "success",
+  "workflow_run_event": "push",
+  "workflow_run_attempt": 1,
+  "pushed_commit": "370572f47da8ca5f228edd27d7eb5a2fadd8ccfb",
+  "remote_main_after_workflow": "291b2370e239ef8ebd65c1acfb597230ff0d8b6d",
+  "artifact_commit_pushed_by_workflow": true,
+  "jobs": [
+    {
+      "job": "1. Data Registration",
+      "status": "completed",
+      "conclusion": "success",
+      "steps_passed": 9,
+      "steps_total": 9,
+      "duration_seconds": 38.0,
+      "failed_steps": ""
+    },
+    {
+      "job": "2. Data Preparation",
+      "status": "completed",
+      "conclusion": "success",
+      "steps_passed": 10,
+      "steps_total": 10,
+      "duration_seconds": 53.0,
+      "failed_steps": ""
+    },
+    {
+      "job": "3. Model Training and Tuning",
+      "status": "completed",
+      "conclusion": "success",
+      "steps_passed": 11,
+      "steps_total": 11,
+      "duration_seconds": 166.0,
+      "failed_steps": ""
+    },
+    {
+      "job": "4. Model Evaluation",
+      "status": "completed",
+      "conclusion": "success",
+      "steps_passed": 12,
+      "steps_total": 12,
+      "duration_seconds": 54.0,
+      "failed_steps": ""
+    },
+    {
+      "job": "5. Docker Build, Health Check and Push",
+      "status": "completed",
+      "conclusion": "success",
+      "steps_passed": 14,
+      "steps_total": 14,
+      "duration_seconds": 161.0,
+      "failed_steps": ""
+    },
+    {
+      "job": "6. Publish Model and Demo to Hugging Face",
+      "status": "completed",
+      "conclusion": "success",
+      "steps_passed": 11,
+      "steps_total": 11,
+      "duration_seconds": 50.0,
+      "failed_steps": ""
+    },
+    {
+      "job": "7. Commit Updated Artifacts to main",
+      "status": "completed",
+      "conclusion": "success",
+      "steps_passed": 10,
+      "steps_total": 10,
+      "duration_seconds": 11.0,
+      "failed_steps": ""
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "dataset-summary",
+      "size_in_bytes": 590,
+      "expired": false,
+      "created_at": "2026-12-27T05:31:05Z"
+    },
+    {
+      "name": "model-metrics",
+      "size_in_bytes": 1325,
+      "expired": false,
+      "created_at": "2026-12-27T05:35:56Z"
+    },
+    {
+      "name": "subhasish1982-hue~Project-11-Predictive-Maintenance~NCOAII.dockerbuild",
+      "size_in_bytes": 21661,
+      "expired": false,
+      "created_at": "2026-12-27T05:38:44Z"
+    },
+    {
+      "name": "train-test-splits",
+      "size_in_bytes": 1221717,
+      "expired": false,
+      "created_at": "2026-12-27T05:32:04Z"
+    },
+    {
+      "name": "trained-model",
+      "size_in_bytes": 50449,
+      "expired": false,
+      "created_at": "2026-12-27T05:34:56Z"
+    },
+    {
+      "name": "tuning-results",
+      "size_in_bytes": 3911,
+      "expired": false,
+      "created_at": "2026-12-27T05:34:57Z"
+    }
+  ],
+  "streamlit_community_cloud": {
+    "expected_url": "https://subhasish1982-predictive-maintenance.streamlit.app",
+    "live_url_supplied": "",
+    "status": "manual one-time browser OAuth deployment pending; local Streamlit app verified and screenshotted",
+    "local_screenshot": "deliverables/screenshots/streamlit_app.png",
+    "manual_deployment_required": true
+  },
+  "huggingface": {
+    "model_url": "https://huggingface.co/Subhasish1982/predictive-maintenance-engine",
+    "space_page_url": "https://huggingface.co/spaces/Subhasish1982/predictive-maintenance-demo",
+    "demo_url": "https://subhasish1982-predictive-maintenance-demo.static.hf.space",
+    "model_http_status": 200,
+    "demo_http_status": 200,
+    "screenshot": "deliverables/screenshots/huggingface_demo.png"
+  },
+  "container_image": "ghcr.io/subhasish1982-hue/predictive-maintenance:latest",
+  "source_notebooks": [
+    "Predictive_Maintenance_Interim_Report.ipynb",
+    "Predictive_Maintenance_Final_Report.ipynb"
+  ],
+  "model_metrics": {
+    "accuracy": 0.6636805733299207,
+    "precision": 0.6894164193867458,
+    "recall": 0.8489646772228989,
+    "f1": 0.7609170305676856,
+    "roc_auc": 0.7014390542353703
+  }
+}

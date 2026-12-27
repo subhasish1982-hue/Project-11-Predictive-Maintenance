@@ -1,0 +1,25 @@
+# Core data and numerical stack
+pandas==2.2.3
+numpy==2.2.4
+
+# Modelling and evaluation
+scikit-learn==1.6.1
+xgboost==2.1.4
+joblib==1.4.2
+
+# Visualisation used in analysis
+matplotlib==3.9.3
+seaborn==0.13.2
+
+# Experiment tracking
+mlflow==2.19.0
+
+# Deployment application
+streamlit==1.41.1
+
+# Automation helpers for GitHub and Hugging Face
+PyYAML==6.0.2
+huggingface_hub==0.27.0
+PyGithub==2.5.0
+PyNaCl==1.5.0
+requests==2.32.3

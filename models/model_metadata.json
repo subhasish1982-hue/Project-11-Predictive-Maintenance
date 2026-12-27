@@ -1,0 +1,108 @@
+{
+  "model_name": "XGBoost",
+  "best_params": {
+    "colsample_bytree": 1.0,
+    "learning_rate": 0.05,
+    "max_depth": 3,
+    "n_estimators": 100,
+    "subsample": 0.8
+  },
+  "best_cv_score": 0.7027341301006894,
+  "best_cv_std": 0.009321188430567,
+  "scoring": "roc_auc",
+  "cv_folds": 3,
+  "feature_columns": [
+    "engine_rpm",
+    "lub_oil_pressure",
+    "fuel_pressure",
+    "coolant_pressure",
+    "lub_oil_temp",
+    "coolant_temp"
+  ],
+  "target_column": "engine_condition",
+  "training_rows": 15628,
+  "combinations_tested_total": 81,
+  "sklearn_version": "1.6.1",
+  "xgboost_version": "2.1.4",
+  "trained_at": "2026-12-27 04:50:21 UTC",
+  "candidate_summary": [
+    {
+      "model_name": "XGBoost",
+      "best_cv_score": 0.7027341301006894,
+      "best_cv_std": 0.009321188430567,
+      "best_params": {
+        "colsample_bytree": 1.0,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "n_estimators": 100,
+        "subsample": 0.8
+      },
+      "combinations_tested": 32,
+      "search_duration_seconds": 10.491453409194946,
+      "mlflow_run_id": "d975e815831f474f91d35ebb721bf282"
+    },
+    {
+      "model_name": "RandomForest",
+      "best_cv_score": 0.6994202962226255,
+      "best_cv_std": 0.00967755525302994,
+      "best_params": {
+        "max_depth": 5,
+        "min_samples_split": 2,
+        "n_estimators": 200
+      },
+      "combinations_tested": 12,
+      "search_duration_seconds": 19.358566999435425,
+      "mlflow_run_id": "427a48b484c34feb8ac97073633ea3de"
+    },
+    {
+      "model_name": "DecisionTree",
+      "best_cv_score": 0.6792052364279851,
+      "best_cv_std": 0.009188434675936174,
+      "best_params": {
+        "max_depth": 5,
+        "min_samples_split": 2
+      },
+      "combinations_tested": 12,
+      "search_duration_seconds": 0.5419552326202393,
+      "mlflow_run_id": "97eb35e03cb242459a70e6bdeab80e48"
+    },
+    {
+      "model_name": "AdaBoost",
+      "best_cv_score": 0.6987448676244665,
+      "best_cv_std": 0.009368531146718121,
+      "best_params": {
+        "learning_rate": 0.5,
+        "n_estimators": 200
+      },
+      "combinations_tested": 9,
+      "search_duration_seconds": 8.66257381439209,
+      "mlflow_run_id": "c318a29d57564dacb53235e821491258"
+    },
+    {
+      "model_name": "GradientBoosting",
+      "best_cv_score": 0.702242222456979,
+      "best_cv_std": 0.009305467731036217,
+      "best_params": {
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "n_estimators": 200
+      },
+      "combinations_tested": 8,
+      "search_duration_seconds": 17.122098922729492,
+      "mlflow_run_id": "d956602a01084985aac70cf7f46c5910"
+    },
+    {
+      "model_name": "Bagging",
+      "best_cv_score": 0.6740651414658388,
+      "best_cv_std": 0.002768638403968982,
+      "best_params": {
+        "max_features": 1.0,
+        "max_samples": 1.0,
+        "n_estimators": 100
+      },
+      "combinations_tested": 8,
+      "search_duration_seconds": 26.952422618865967,
+      "mlflow_run_id": "ef9a91790e504b46a2af27107a89b8bb"
+    }
+  ]
+}

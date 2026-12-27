@@ -1,0 +1,68 @@
+{
+  "model_name": "XGBoost",
+  "evaluated_at": "2026-12-27 04:50:30 UTC",
+  "test_rows": 3907,
+  "metrics": {
+    "accuracy": 0.6636805733299207,
+    "precision": 0.6894164193867458,
+    "recall": 0.8489646772228989,
+    "f1": 0.7609170305676856,
+    "roc_auc": 0.7014390542353703
+  },
+  "confusion_matrix": {
+    "labels": [
+      "normal_0",
+      "faulty_1"
+    ],
+    "matrix": [
+      [
+        502,
+        942
+      ],
+      [
+        372,
+        2091
+      ]
+    ],
+    "true_negative": 502,
+    "false_positive": 942,
+    "false_negative": 372,
+    "true_positive": 2091
+  },
+  "classification_report": {
+    "0": {
+      "precision": 0.5743707093821511,
+      "recall": 0.3476454293628809,
+      "f1-score": 0.43313201035375326,
+      "support": 1444.0
+    },
+    "1": {
+      "precision": 0.6894164193867458,
+      "recall": 0.8489646772228989,
+      "f1-score": 0.7609170305676856,
+      "support": 2463.0
+    },
+    "accuracy": 0.6636805733299207,
+    "macro avg": {
+      "precision": 0.6318935643844484,
+      "recall": 0.59830505329289,
+      "f1-score": 0.5970245204607194,
+      "support": 3907.0
+    },
+    "weighted avg": {
+      "precision": 0.6468963259015564,
+      "recall": 0.6636805733299207,
+      "f1-score": 0.6397699690911259,
+      "support": 3907.0
+    }
+  },
+  "feature_importance": {
+    "engine_rpm": 0.4701830744743347,
+    "fuel_pressure": 0.17096491158008575,
+    "lub_oil_temp": 0.12130740284919739,
+    "lub_oil_pressure": 0.09846730530261993,
+    "coolant_pressure": 0.07162772864103317,
+    "coolant_temp": 0.0674496740102768
+  },
+  "evaluation_seconds": 0.012492179870605469
+}

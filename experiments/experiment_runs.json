@@ -1,0 +1,23 @@
+[
+  {
+    "model_name": "XGBoost",
+    "params": {
+      "colsample_bytree": "1.0",
+      "learning_rate": "0.05",
+      "max_depth": "3",
+      "n_estimators": "100",
+      "subsample": "0.8"
+    },
+    "metrics": {
+      "accuracy": 0.6636805733299207,
+      "precision": 0.6894164193867458,
+      "recall": 0.8489646772228989,
+      "f1": 0.7609170305676856,
+      "roc_auc": 0.7014390542353703
+    },
+    "duration_seconds": 0.012492179870605469,
+    "timestamp": "2026-12-27 04:50:30 UTC",
+    "status": "mlflow",
+    "run_id": "92058c0785f6414dbdd12fa90d805e5e"
+  }
+]

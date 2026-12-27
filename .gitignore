@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+env/
+
+# Secrets and local token files (never commit)
+.env
+gh_token.txt
+huggingface-token.txt
+*token*.txt
+*.token
+
+# MLflow local tracking store and logs
+experiments/mlruns/
+mlflow_ui.log
+
+# Generated workflow artifacts (recreated by the pipeline)
+artifacts/*.csv
+artifacts/*.json
+artifacts/*.zip
+
+# Temporary deployment staging
+deploy_space/
+
+# Colab / Jupyter
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db

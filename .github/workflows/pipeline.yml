@@ -1,0 +1,350 @@
+name: Predictive Maintenance MLOps Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: predictive-maintenance-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PYTHON_VERSION: "3.11"
+  HF_MODEL_REPO_ID: Subhasish1982/predictive-maintenance-engine
+  HF_SPACE_ID: Subhasish1982/predictive-maintenance-demo
+
+jobs:
+  data-registration:
+    name: 1. Data Registration
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Register and validate dataset
+        run: python src/register_data.py
+
+      - name: Upload dataset summary artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dataset-summary
+          path: artifacts/dataset_summary.json
+          if-no-files-found: error
+
+  data-preparation:
+    name: 2. Data Preparation
+    needs: data-registration
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Download dataset summary artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: dataset-summary
+          path: artifacts
+
+      - name: Clean, split and save train/test artifacts
+        run: python src/prepare_data.py
+
+      - name: Upload train and test workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: train-test-splits
+          path: |
+            artifacts/train.csv
+            artifacts/test.csv
+            artifacts/train-test-splits.zip
+            artifacts/split_summary.json
+          if-no-files-found: error
+
+  model-training:
+    name: 3. Model Training and Tuning
+    needs: data-preparation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Download train and test split artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: train-test-splits
+          path: artifacts
+
+      - name: Train, tune and select best model
+        run: python src/train_model.py
+
+      - name: Upload trained model artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: trained-model
+          path: models/
+          if-no-files-found: error
+
+      - name: Upload tuning results artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: tuning-results
+          path: |
+            experiments/tuning_results.csv
+            experiments/experiment_runs.json
+          if-no-files-found: error
+
+  model-evaluation:
+    name: 4. Model Evaluation
+    needs: model-training
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Download trained model artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: trained-model
+          path: model-artifact
+
+      - name: Download train and test split artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: train-test-splits
+          path: artifacts
+
+      - name: Place trained model in the models directory
+        run: |
+          mkdir -p models
+          cp -r model-artifact/. models/
+          ls -la models
+
+      - name: Evaluate model on held-out test split
+        run: python src/evaluate_model.py
+
+      - name: Upload model metrics artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: model-metrics
+          path: |
+            models/metrics.json
+            models/evaluation_report.json
+            models/feature_importance.json
+          if-no-files-found: error
+
+  docker-build:
+    name: 5. Docker Build, Health Check and Push
+    needs: model-evaluation
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download trained model artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: trained-model
+          path: model-artifact
+
+      - name: Download model metrics artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: model-metrics
+          path: metrics-artifact
+
+      - name: Assemble model files for Docker build
+        run: |
+          mkdir -p models
+          cp -r model-artifact/. models/
+          cp -r metrics-artifact/. models/
+          ls -la models
+
+      - name: Build Docker image
+        run: docker build --tag predictive-maintenance:ci .
+
+      - name: Run container and verify Streamlit health endpoint
+        run: |
+          docker run -d --name pm-app -p 8501:8501 predictive-maintenance:ci
+          for attempt in $(seq 1 45); do
+            if curl -fsS http://localhost:8501/_stcore/health; then
+              echo ""
+              echo "Streamlit container is healthy after $attempt attempts."
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Container health check failed."
+          docker logs pm-app
+          exit 1
+
+      - name: Set lowercase container image name
+        run: |
+          echo "IMAGE_NAME=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/predictive-maintenance" >> "$GITHUB_ENV"
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push Docker image to GitHub Container Registry
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ env.IMAGE_NAME }}:latest
+            ${{ env.IMAGE_NAME }}:${{ github.sha }}
+
+  deploy-huggingface:
+    name: 6. Publish Model and Demo to Hugging Face
+    needs: model-evaluation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download trained model artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: trained-model
+          path: model-artifact
+
+      - name: Download model metrics artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: model-metrics
+          path: metrics-artifact
+
+      - name: Assemble deployment files
+        run: |
+          mkdir -p models
+          cp -r model-artifact/. models/
+          cp -r metrics-artifact/. models/
+          ls -la models
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install Hugging Face Hub client
+        run: pip install huggingface_hub==0.27.0
+
+      - name: Publish model repository and static demo (skips without HF_TOKEN)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_MODEL_REPO_ID: ${{ env.HF_MODEL_REPO_ID }}
+          HF_SPACE_ID: ${{ env.HF_SPACE_ID }}
+        run: python src/deploy_hf.py
+
+  commit-updated-artifacts:
+    name: 7. Commit Updated Artifacts to main
+    needs:
+      - model-evaluation
+      - docker-build
+      - deploy-huggingface
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Download trained model artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: trained-model
+          path: model-artifact
+
+      - name: Download model metrics artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: model-metrics
+          path: metrics-artifact
+
+      - name: Download tuning results artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: tuning-results
+          path: experiments-artifact
+
+      - name: Sync branch with the remote repository
+        run: |
+          git fetch origin main
+
+      - name: Copy artifacts into repository layout
+        run: |
+          mkdir -p models experiments
+          cp -r model-artifact/. models/
+          cp -r metrics-artifact/. models/
+          cp -r experiments-artifact/. experiments/
+          ls -la models experiments
+
+      - name: Commit and push updated artifacts to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add models experiments/tuning_results.csv experiments/experiment_runs.json
+          if ! git diff --cached --quiet; then
+            git commit -m "ci: update model artifacts [skip ci]"
+            git pull --rebase origin main
+            git push origin main
+          else
+            echo "No artifact changes to commit."
+          fi

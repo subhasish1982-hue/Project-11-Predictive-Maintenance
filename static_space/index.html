@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Predictive Maintenance - Engine Health Monitor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">Predictive Maintenance</span>
+      <h1>Engine Health Monitor</h1>
+      <p class="hero-copy">
+        Enter six live engine sensor readings to estimate the probability that the
+        engine requires maintenance before a failure occurs.
+      </p>
+      <div class="hero-links">
+        <a href="https://huggingface.co/Subhasish1982/predictive-maintenance-engine" target="_blank" rel="noopener">Model card</a>
+        <a href="https://github.com/subhasish1982-hue/Project-11-Predictive-Maintenance" target="_blank" rel="noopener">GitHub repository</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="layout">
+      <section class="card">
+        <div class="card-head">
+          <h2>Engine sensor readings</h2>
+          <p class="muted">Adjust the sliders or type exact values, then run the prediction.</p>
+        </div>
+        <form id="sensor-form" autocomplete="off">
+          <div id="inputs" class="inputs-grid"></div>
+          <div class="actions">
+            <button type="submit" class="primary">Predict engine condition</button>
+            <button type="button" id="reset-btn" class="secondary">Reset to typical values</button>
+          </div>
+        </form>
+        <p class="model-note" id="model-note"></p>
+      </section>
+
+      <section class="card result-card">
+        <div class="card-head">
+          <h2>Prediction result</h2>
+          <p class="muted">Model response for the current sensor readings.</p>
+        </div>
+        <div id="result" class="result neutral">
+          <div class="status-badge" id="result-label">Loading model...</div>
+          <div class="probability">
+            <span class="probability-label">Failure probability</span>
+            <span class="probability-value" id="prob-value">--</span>
+          </div>
+          <div class="meter" aria-hidden="true">
+            <div class="meter-fill" id="prob-bar"></div>
+          </div>
+          <div class="result-meta">
+            <div>
+              <span class="meta-label">Risk tier</span>
+              <strong id="risk-value">--</strong>
+            </div>
+            <div>
+              <span class="meta-label">Predicted class</span>
+              <strong id="class-value">--</strong>
+            </div>
+          </div>
+          <div class="recommendation" id="recommendation">
+            Waiting for model and input data.
+          </div>
+        </div>
+        <div id="metrics" class="metrics-grid"></div>
+      </section>
+    </div>
+
+    <section class="card wide-card">
+      <div class="card-head">
+        <h2>Feature importance</h2>
+        <p class="muted">Relative contribution of each sensor to the trained model.</p>
+      </div>
+      <div id="importance-bars" class="importance-bars"></div>
+    </section>
+
+    <section class="card wide-card">
+      <div class="card-head">
+        <h2>How the prediction works</h2>
+      </div>
+      <div class="explain-grid">
+        <div>
+          <h3>Model</h3>
+          <p id="explain-model" class="muted">Loading...</p>
+        </div>
+        <div>
+          <h3>Decision rule</h3>
+          <p class="muted">
+            A probability of 0.50 or higher predicts that the engine requires
+            maintenance. High risk starts at 0.75; moderate risk starts at 0.50.
+          </p>
+        </div>
+        <div>
+          <h3>Safe use</h3>
+          <p class="muted">
+            This is a decision-support demo trained on historical sensor data.
+            Always confirm alerts with a qualified maintenance inspection.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Predictive Maintenance Engine Health Monitor - Streamlit and static web demo powered by the same trained model.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

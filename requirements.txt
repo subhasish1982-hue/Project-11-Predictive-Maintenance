@@ -1,6 +1,9 @@
 # Core data and numerical stack
 pandas==2.2.3
 numpy==2.2.4
+# SciPy 1.15.3 avoids the Cython shared-module (_cyutility) mismatch seen
+# with newer preinstalled SciPy builds on Google Colab.
+scipy==1.15.3
 
 # Modelling and evaluation
 scikit-learn==1.6.1

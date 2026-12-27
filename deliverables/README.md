@@ -9,7 +9,7 @@ concrete artifact.
 |---|---|
 | Master folder with `data/engine_data.csv` | Repository root + `data/engine_data.csv` (19,535 rows, 7 columns) |
 | Dataset validation script and summary | `src/register_data.py`, `artifacts/dataset_summary.json`, `artifacts/preparation_report.json` |
-| Exploratory data analysis | Executed final notebook, sections 2.1-2.6, with inline charts and written insights |
+| Exploratory data analysis | Executed final notebook, EDA sections 3.1-3.6, with inline charts and written insights |
 | Data cleaning and train/test split | `src/prepare_data.py`, `artifacts/train.csv`, `artifacts/test.csv` |
 | Workflow artifact handoff | `artifacts/train-test-splits.zip`, GitHub Actions artifact `train-test-splits` |
 | Model building and tuning with tracking | `src/train_model.py`, `experiments/tuning_results.csv`, `experiments/experiment_runs.json`, MLflow run summaries |
@@ -21,7 +21,7 @@ concrete artifact.
 | Live deployment | Hugging Face Static Space demo; Streamlit Community Cloud manual deployment steps in README |
 | GitHub Actions pipeline | `.github/workflows/pipeline.yml` with 7 dependent jobs, artifact handoff and automatic artifact commit to `main` |
 | Output evaluation screenshots | `deliverables/screenshots/` (repository structure, Actions run, Streamlit app, Hugging Face demo) |
-| Actionable insights and recommendations | Final notebook sections 8 and 9 |
+| Actionable insights and recommendations | Final notebook section 10 and interim notebook section 7 |
 
 ## Screenshots
 
@@ -36,6 +36,9 @@ the final notebook:
   committed model (local preview used until the one-time Community Cloud
   deployment is completed by the account owner).
 - `huggingface_demo.png` - live interactive Static Space demo.
+
+Run metadata (run id, URL, job conclusions, artifacts) is stored in
+`deliverables/workflow_run_summary.json` by the final notebook.
 
 ## Streamlit Community Cloud checklist
 

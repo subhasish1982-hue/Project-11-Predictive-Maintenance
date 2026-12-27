@@ -21,6 +21,9 @@ artifacts/*.csv
 artifacts/*.json
 artifacts/*.zip
 
+# Notebook analysis figures (embedded in the executed notebooks)
+reports/
+
 # Temporary deployment staging
 deploy_space/
 

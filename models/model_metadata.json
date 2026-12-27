@@ -24,7 +24,7 @@
   "combinations_tested_total": 81,
   "sklearn_version": "1.6.1",
   "xgboost_version": "2.1.4",
-  "trained_at": "2026-12-27 04:50:21 UTC",
+  "trained_at": "2026-12-27 05:29:41 UTC",
   "candidate_summary": [
     {
       "model_name": "XGBoost",
@@ -38,8 +38,8 @@
         "subsample": 0.8
       },
       "combinations_tested": 32,
-      "search_duration_seconds": 10.491453409194946,
-      "mlflow_run_id": "d975e815831f474f91d35ebb721bf282"
+      "search_duration_seconds": 10.940595865249634,
+      "mlflow_run_id": "a28e8d66fcc04a13a8953ed70674fb88"
     },
     {
       "model_name": "RandomForest",
@@ -51,8 +51,8 @@
         "n_estimators": 200
       },
       "combinations_tested": 12,
-      "search_duration_seconds": 19.358566999435425,
-      "mlflow_run_id": "427a48b484c34feb8ac97073633ea3de"
+      "search_duration_seconds": 20.156017303466797,
+      "mlflow_run_id": "972c167496b24eae9af23c209518b05a"
     },
     {
       "model_name": "DecisionTree",
@@ -63,8 +63,8 @@
         "min_samples_split": 2
       },
       "combinations_tested": 12,
-      "search_duration_seconds": 0.5419552326202393,
-      "mlflow_run_id": "97eb35e03cb242459a70e6bdeab80e48"
+      "search_duration_seconds": 0.4530479907989502,
+      "mlflow_run_id": "58ee861d7c504eb893bbd295e362139c"
     },
     {
       "model_name": "AdaBoost",
@@ -75,8 +75,8 @@
         "n_estimators": 200
       },
       "combinations_tested": 9,
-      "search_duration_seconds": 8.66257381439209,
-      "mlflow_run_id": "c318a29d57564dacb53235e821491258"
+      "search_duration_seconds": 9.4270339012146,
+      "mlflow_run_id": "8f0c30cba2e24be69db520912e92429a"
     },
     {
       "model_name": "GradientBoosting",
@@ -88,8 +88,8 @@
         "n_estimators": 200
       },
       "combinations_tested": 8,
-      "search_duration_seconds": 17.122098922729492,
-      "mlflow_run_id": "d956602a01084985aac70cf7f46c5910"
+      "search_duration_seconds": 18.40459704399109,
+      "mlflow_run_id": "e5c0aacef1c041169b209e1adedfe5c5"
     },
     {
       "model_name": "Bagging",
@@ -101,8 +101,8 @@
         "n_estimators": 100
       },
       "combinations_tested": 8,
-      "search_duration_seconds": 26.952422618865967,
-      "mlflow_run_id": "ef9a91790e504b46a2af27107a89b8bb"
+      "search_duration_seconds": 28.119251489639282,
+      "mlflow_run_id": "d2d77d11314a4e3f9a785154a042c800"
     }
   ]
 }
